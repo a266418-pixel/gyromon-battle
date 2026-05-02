@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Battle Game</title>
+<style>
+body{text-align:center;font-family:sans-serif;background:#222;color:white}
+.arena{display:flex;justify-content:space-around;margin-top:50px}
+.pokemon{width:120px;height:120px;background:red;display:flex;align-items:center;justify-content:center;font-weight:bold}
+button{margin:10px;padding:10px 20px;font-size:16px}
+</style>
+</head>
+<body>
+
+<h1>⚔️ 배틀!</h1>
+
+<div class="arena">
+<div>
+<div class="pokemon">PLAYER</div>
+<p>HP: <span id="playerHP">100</span></p>
+</div>
+
+<div>
+<div class="pokemon">ENEMY</div>
+<p>HP: <span id="enemyHP">100</span></p>
+</div>
+</div>
+
+<div>
+<button onclick="attack()">공격</button>
+<button onclick="heal()">회복</button>
+</div>
+
+<p id="log"></p>
+
+<script>
+let playerHP=100,enemyHP=100,gameOver=false;
+
+function update(){
+document.getElementById("playerHP").innerText=playerHP;
+document.getElementById("enemyHP").innerText=enemyHP;
+}
+
+function log(t){
+document.getElementById("log").innerText=t;
+}
+
+function attack(){
+if(gameOver)return;
+let d=Math.floor(Math.random()*15)+5;
+enemyHP-=d;
+log("공격! -"+d);
+
+if(enemyHP<=0){
+enemyHP=0;
+log("🎉 승리!");
+gameOver=true;
+update();
+return;
+}
+
+enemyTurn();
+update();
+}
+
+function heal(){
+if(gameOver)return;
+let h=Math.floor(Math.random()*10)+5;
+playerHP=Math.min(100,playerHP+h);
+log("회복! +"+h);
+
+enemyTurn();
+update();
+}
+
+function enemyTurn(){
+let d=Math.floor(Math.random()*12)+3;
+playerHP-=d;
+
+if(playerHP<=0){
+playerHP=0;
+log("💀 패배...");
+gameOver=true;
+}else{
+log(document.getElementById("log").innerText+" / 적 공격! -"+d);
+}
+}
+
+update();
+</script>
+
+</body>
+</html>
